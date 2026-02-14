@@ -1,0 +1,60 @@
+<script>
+let noBtn = document.getElementById("no");
+let siBtn = document.getElementById("si");
+let size = 1;
+let contador = 0;
+
+// Crear mensaje bonito debajo
+let mensaje = document.createElement("p");
+mensaje.style.color = "white";
+mensaje.style.fontSize = "18px";
+mensaje.style.marginTop = "10px";
+document.querySelector(".botones").appendChild(mensaje);
+
+let frases = [
+"¿Estás segura? 😢",
+"Ni un sí pequeñito? 🥺",
+"¿Por qué no? 😭",
+"Piénsalo otra vez 😔",
+"Te prometo tulipanes 🌷"
+];
+
+function negar(){
+    mensaje.innerText = frases[contador % frases.length];
+    contador++;
+
+    size += 0.3;
+    siBtn.style.transform = "scale(" + size + ")";
+
+    let x = Math.random() * 300;
+    let y = Math.random() * 150;
+    noBtn.style.left = x + "px";
+    noBtn.style.top = y + "px";
+
+    if(contador > 5){
+        noBtn.style.display="none";
+    }
+}
+
+function aceptar(){
+    document.getElementById("popup").style.display="block";
+
+    setTimeout(function(){
+        window.location.href="https://wa.me/573235398695?text=Si%20quiero%20ser%20tu%20San%20Valentín%20💗";
+    },4000);
+}
+
+function crearCorazon(){
+    let corazon = document.createElement("div");
+    corazon.classList.add("corazon");
+    corazon.innerHTML="❤";
+    corazon.style.left=Math.random()*100+"vw";
+    corazon.style.fontSize=(Math.random()*25+10)+"px";
+    corazon.style.animationDuration=(Math.random()*3+3)+"s";
+    document.body.appendChild(corazon);
+
+    setTimeout(()=>{ corazon.remove(); },6000);
+}
+
+setInterval(crearCorazon,300);
+</script>
